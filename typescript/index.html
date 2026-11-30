@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript Interview Handbook</title>
+<style>
+:root{--bg:#fffaf7;--panel:#fff;--ink:#29252d;--muted:#706875;--line:#eee2df;--pink:#f8dce5;--peach:#ffe8d9;--yellow:#fff1bd;--red:#ffe0df;--green:#dff2e5;--accent:#a94e70;--code:#282632;--shadow:0 8px 28px #6d3f3710}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:42px max(22px,calc((100% - 1180px)/2));background:linear-gradient(120deg,#ffe8df,#f9e3ec 55%,#fff1c9);border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#88546a;font-weight:800}.hero{max-width:1180px;margin:auto}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}header p{max-width:760px;color:#5e5661;margin:12px 0 18px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#ffffffb8;border:1px solid #ffffff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.layout{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 32px);overflow:auto}
+nav b{display:block;margin:2px 0 10px}nav a{display:block;text-decoration:none;color:#655c68;padding:6px 9px;border-radius:8px;font-size:13px}nav a:hover{background:var(--peach);color:#7e3657}
+main{min-width:0}.intro,.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:16px}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 7px}p{margin:7px 0}ul,ol{padding-left:22px;margin:8px 0}li{margin:4px 0}.muted,small{color:var(--muted)}.tag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800;margin-right:5px}.must{background:var(--red);color:#8d3434}.high{background:var(--yellow);color:#775600}.prod{background:var(--green);color:#286340}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fffdfc}.tile h3{margin:0 0 6px}
+pre{background:var(--code);color:#f7edf5;padding:14px;border-radius:10px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:9px 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f5edf0;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff8f4;border:1px dashed #e8c9c6;padding:14px;border-radius:12px;margin:10px 0}.step{background:white;border:1px solid #ead8d5;border-radius:9px;padding:9px 12px;text-align:center;font-weight:700;font-size:13px}.arrow{color:#a85d78;font-weight:900}
+.callout{padding:12px 14px;border-radius:10px;margin:10px 0}.callout.red{background:var(--red)}.callout.yellow{background:var(--yellow)}.callout.green{background:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{background:#fff5f0}
+details{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0;background:#fffdfc}summary{font-weight:750;cursor:pointer}details p{color:#5f5762}
+footer{max-width:1180px;margin:0 auto;padding:10px 18px 40px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav b{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media print{nav{display:none}.layout{display:block;margin:0}.section,.intro{box-shadow:none;break-inside:avoid}body{background:white}header{padding:20px}}
+</style></head>
+<body>
+<header><div class="hero"><div class="kicker">Quick revision • Beginner to mid-level</div><h1>TypeScript Interview Handbook</h1><p>A compact, practical guide to the TypeScript concepts developers use in frontend and backend applications—syntax, type modelling, narrowing, generics, utility types, configuration, and interview notes.</p><div class="chips"><span class="chip">Frontend + Backend</span><span class="chip">Examples included</span><span class="chip">Flowcharts</span><span class="chip">Interview Q&A</span></div></div></header>
+<div class="layout">
+<nav><b>Jump to a topic</b>
+<a href="#start">01 · What is TypeScript?</a><a href="#setup">02 · Setup & compiler</a><a href="#everyday">03 · Everyday types</a><a href="#objects">04 · Objects, type & interface</a><a href="#unions">05 · Union & intersection</a><a href="#narrow">06 · Narrowing & guards</a><a href="#functions">07 · Functions</a><a href="#generics">08 · Generics</a><a href="#utility">09 · Utility types</a><a href="#advanced">10 · Type operators</a><a href="#classes">11 · Classes & OOP</a><a href="#modules">12 · Modules</a><a href="#realworld">13 · Real-world patterns</a><a href="#mistakes">14 · Common mistakes</a><a href="#interview">15 · Interview questions</a><a href="#checklist">16 · Quick checklist</a><a href="#resources">Official resources</a>
+</nav>
+<main>
+<section class="intro" id="start"><h2>01. What is TypeScript?</h2><p><b>TypeScript = JavaScript + static type checking.</b> It helps catch type-related mistakes before runtime, improves editor autocomplete, and makes code easier to maintain. TypeScript compiles/transpiles to JavaScript; types are erased and do not change JavaScript runtime behaviour.</p>
+<div class="flow"><div class="step">.ts source<br><small>Types + JS</small></div><span class="arrow">→</span><div class="step">TypeScript compiler<br><small>Type-check + emit</small></div><span class="arrow">→</span><div class="step">.js output<br><small>Runs in JS runtime</small></div></div>
+<div class="callout red"><span class="tag must">MUST KNOW</span> TypeScript catches many errors at compile time, but it does not validate external data at runtime. Validate API/request data at runtime using checks or a validation library.</div>
+<p><b>Interview line:</b> TypeScript is a development-time type system for JavaScript, not a replacement runtime or a guarantee that runtime data is valid.</p></section>
+<section class="section" id="setup"><h2>02. Setup, compiler & tsconfig</h2><pre><code>npm install -D typescript
+npx tsc --init              # create tsconfig.json
+npx tsc                     # compile using config
+npx tsc --noEmit            # type-check without JS output
+npx tsc --watch              # watch for changes</code></pre>
+<p><b>tsconfig.json</b> defines how TypeScript checks and emits your project.</p>
+<pre><code>{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}</code></pre>
+<div class="grid"><div class="tile"><h3><code>strict</code></h3>Enables a family of stronger checks. Recommended for most new projects.</div><div class="tile"><h3><code>strictNullChecks</code></h3>Makes <code>null</code> and <code>undefined</code> distinct; handle them explicitly.</div><div class="tile"><h3><code>noImplicitAny</code></h3>Reports values that would otherwise get implicit <code>any</code>.</div><div class="tile"><h3><code>target</code> / <code>module</code></h3>Controls emitted JS language level and module format.</div></div>
+<div class="callout yellow"><span class="tag high">INTERVIEW</span> <code>tsc</code> is the TypeScript compiler. Tools such as bundlers and frameworks may use other transpilers, so type-checking can be a separate build step.</div></section>
+<section class="section" id="everyday"><h2>03. Everyday types</h2><pre><code>let username: string = "Asha";
+let age: number = 28;
+let active: boolean = true;
+
+let ids: number[] = [1, 2, 3];
+let pair: [string, number] = ["age", 28]; // tuple
+let anything: any = "no safety";          // avoid where possible
+let input: unknown = "safe to receive";   // narrow before use
+let result: void;                         // no useful return value
+function fail(): never { throw new Error("Failed"); }</code></pre>
+<table><tr><th>Type</th><th>Use</th><th>Remember</th></tr><tr><td><code>any</code></td><td>Opt out of checking</td><td>Allows unsafe operations; avoid.</td></tr><tr><td><code>unknown</code></td><td>Value not yet known</td><td>Must narrow before using.</td></tr><tr><td><code>void</code></td><td>Function returns no meaningful value</td><td>Common for callbacks.</td></tr><tr><td><code>never</code></td><td>Impossible state / function never completes</td><td>Useful for exhaustive checks.</td></tr><tr><td><code>literal</code></td><td>Exact values e.g. <code>"success"</code></td><td>Great for status fields.</td></tr></table>
+<pre><code>const status: "idle" | "loading" | "success" | "error" = "loading";
+const settings = { mode: "dark" } as const; // readonly literal inference</code></pre>
+<div class="callout red"><span class="tag must">MUST KNOW</span> Prefer <code>unknown</code> over <code>any</code> for untrusted or uncertain values. <code>unknown</code> forces you to prove the type before use.</div></section>
+<section class="section" id="objects"><h2>04. Object types: type vs interface</h2><pre><code>interface User {
+  id: number;
+  name: string;
+  email?: string;       // optional
+  readonly createdAt: Date;
+}
+
+type UserRole = "admin" | "member";
+type UserWithRole = User & { role: UserRole };
+
+const user: User = { id: 1, name: "Asha", createdAt: new Date() };</code></pre>
+<table><tr><th><code>interface</code></th><th><code>type</code></th></tr><tr><td>Describes object shapes; can be extended with <code>extends</code>.</td><td>Can describe objects, unions, intersections, primitives, tuples, and more.</td></tr><tr><td>Supports declaration merging.</td><td>Cannot be reopened through declaration merging.</td></tr><tr><td><code>interface Admin extends User { ... }</code></td><td><code>type Admin = User &amp; { ... }</code></td></tr></table>
+<p><b>Which should I use?</b> Both are valid for object contracts. Pick a consistent convention; use <code>type</code> when you need unions or other type expressions.</p>
+<pre><code>type Point = { x: number; y: number };
+type ID = string | number;
+interface ApiUser extends User { avatarUrl: string }</code></pre></section>
+<section class="section" id="unions"><h2>05. Union, intersection & discriminated unions</h2><pre><code>type ID = string | number;       // OR: one of these
+type HasName = { name: string };
+type HasEmail = { email: string };
+type Contact = HasName & HasEmail; // AND: both properties
+
+type Result =
+  | { status: "success"; data: User[] }
+  | { status: "error"; message: string };
+
+function show(result: Result) {
+  if (result.status === "success") return result.data;
+  return result.message;
+}</code></pre>
+<div class="flow"><div class="step">Union <code>A | B</code><br><small>A OR B</small></div><span class="arrow">+</span><div class="step">Intersection <code>A & B</code><br><small>A AND B</small></div></div>
+<p><b>Discriminated union:</b> each variant shares a literal property (here <code>status</code>). Checking it tells TypeScript which shape is available. Useful for API states, reducers, and UI states.</p></section>
+<section class="section" id="narrow"><h2>06. Narrowing & type guards</h2><p>Narrowing means refining a broad type to a more specific type using runtime checks.</p>
+<pre><code>function printId(id: string | number) {
+  if (typeof id === "string") {
+    console.log(id.toUpperCase());
+  } else {
+    console.log(id.toFixed(0));
+  }
+}</code></pre>
+<div class="flow"><div class="step">Union value<br><small>string | number</small></div><span class="arrow">→</span><div class="step">Check condition<br><small>typeof / in / instanceof</small></div><span class="arrow">→</span><div class="step">Narrowed type<br><small>safe operations</small></div></div>
+<pre><code>// in operator
+if ("email" in value) { value.email.toLowerCase(); }
+
+// instanceof
+if (error instanceof Error) console.log(error.message);
+
+// custom type predicate
+function isUser(value: unknown): value is User {
+  return typeof value === "object" && value !== null &&
+    "id" in value && "name" in value;
+}
+
+// exhaustive check
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}</code></pre>
+<div class="callout red"><span class="tag must">MUST KNOW</span> A type assertion (<code>value as User</code>) does not perform runtime validation. A type guard checks at runtime and narrows the type.</div></section>
+<section class="section" id="functions"><h2>07. Functions</h2><pre><code>type Formatter = (value: number, prefix?: string) => string;
+
+const format: Formatter = (value, prefix = "$") =>
+  `${prefix}${value.toFixed(2)}`;
+
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+// Rest parameters
+function total(...values: number[]): number {
+  return values.reduce((sum, value) => sum + value, 0);
+}
+
+// Function overload signatures
+function getValue(value: string): string;
+function getValue(value: number): number;
+function getValue(value: string | number) {
+  return value;
+}</code></pre>
+<ul><li>Optional parameter: <code>name?: string</code>.</li><li>Default parameter: <code>name = "Guest"</code>.</li><li>Return type: annotate when it improves clarity or is part of a public contract.</li><li>Callback type: <code>(event: MouseEvent) =&gt; void</code>.</li><li>Overloads expose multiple call signatures; implementation must handle all cases.</li></ul></section>
+<section class="section" id="generics"><h2>08. Generics</h2><p>Generics let a function, interface, or class work with different types while preserving type information.</p>
+<pre><code>function identity&lt;T&gt;(value: T): T {
+  return value;
+}
+const name = identity("Asha"); // T inferred as string
+
+function first&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+
+// Constraint: T must have an id
+function getId&lt;T extends { id: number }&gt;(item: T): number {
+  return item.id;
+}
+
+interface ApiResponse&lt;T&gt; {
+  data: T;
+  message: string;
+}
+type UsersResponse = ApiResponse&lt;User[]&gt;;</code></pre>
+<div class="flow"><div class="step">Pass value<br><small>User / Product / number</small></div><span class="arrow">→</span><div class="step">Generic <code>&lt;T&gt;</code><br><small>captures type</small></div><span class="arrow">→</span><div class="step">Typed result<br><small>same type preserved</small></div></div>
+<div class="callout red"><span class="tag must">MUST KNOW</span> Use generics when the relationship between input and output types matters. Don't add a generic if a simple concrete type is clearer.</div></section>
+<section class="section" id="utility"><h2>09. Utility types</h2><p>Built-in helpers transform existing types. These are common in forms, API DTOs, and update operations.</p>
+<pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
+  active: boolean;
+}
+
+type CreateUser = Omit&lt;User, "id"&gt;;
+type UpdateUser = Partial&lt;User&gt;;
+type UserPreview = Pick&lt;User, "id" | "name"&gt;;
+type ReadonlyUser = Readonly&lt;User&gt;;
+type UserMap = Record&lt;string, User&gt;;
+
+type Status = "idle" | "loading" | "success" | "error";
+type DoneStatus = Exclude&lt;Status, "idle" | "loading"&gt;;
+type OnlyString = Extract&lt;string | number | boolean, string&gt;;
+
+type Name = NonNullable&lt;string | null | undefined&gt;;
+type FnResult = ReturnType&lt;() =&gt; Promise&lt;User&gt;&gt;;
+type Params = Parameters&lt;(id: number, active: boolean) =&gt; void&gt;;
+type Resolved = Awaited&lt;Promise&lt;Promise&lt;User&gt;&gt;&gt;;</code></pre>
+<table><tr><th>Utility</th><th>Meaning</th></tr><tr><td><code>Partial&lt;T&gt;</code></td><td>All properties optional</td></tr><tr><td><code>Required&lt;T&gt;</code></td><td>All properties required</td></tr><tr><td><code>Pick&lt;T, K&gt;</code></td><td>Select properties</td></tr><tr><td><code>Omit&lt;T, K&gt;</code></td><td>Remove properties</td></tr><tr><td><code>Readonly&lt;T&gt;</code></td><td>Make properties readonly</td></tr><tr><td><code>Record&lt;K, V&gt;</code></td><td>Object map of keys to values</td></tr><tr><td><code>Exclude&lt;T, U&gt;</code> / <code>Extract&lt;T, U&gt;</code></td><td>Remove / keep union members</td></tr><tr><td><code>NonNullable&lt;T&gt;</code></td><td>Remove null and undefined</td></tr><tr><td><code>ReturnType&lt;T&gt;</code> / <code>Parameters&lt;T&gt;</code></td><td>Get function return / parameter types</td></tr><tr><td><code>Awaited&lt;T&gt;</code></td><td>Unwrap promise-like values</td></tr></table>
+<div class="callout yellow"><span class="tag high">INTERVIEW</span> <code>Partial&lt;User&gt;</code> is often used for PATCH/update inputs; <code>Pick</code> and <code>Omit</code> help create smaller API-facing shapes.</div></section>
+<section class="section" id="advanced"><h2>10. Type operators & advanced patterns</h2>
+<pre><code>const config = { apiUrl: "/api", retries: 3 };
+type Config = typeof config;          // derive type from value
+type UserKeys = keyof User;           // "id" | "name" | ...
+type UserName = User["name"];         // indexed access type
+
+type Box&lt;T&gt; = { value: T };           // generic type
+type Nullable&lt;T&gt; = T | null;          // type alias
+
+// Conditional type
+type IsString&lt;T&gt; = T extends string ? true : false;
+
+// Mapped type
+type Optionalize&lt;T&gt; = { [K in keyof T]?: T[K] };
+
+// satisfies checks compatibility while retaining useful inference
+const palette = { primary: "#a94e70", warning: "#fff1bd" }
+  satisfies Record&lt;string, string&gt;;</code></pre>
+<ul><li><code>keyof</code>: creates a union of an object's keys.</li><li><code>typeof</code> in a type position: gets the type of a value.</li><li><code>T[K]</code>: looks up a property type.</li><li>Conditional types: type-level if/else.</li><li>Mapped types: transform each property of an existing type.</li><li><code>as const</code>: preserves literal values and makes properties readonly.</li><li><code>satisfies</code>: checks a shape without replacing the expression's inferred type.</li></ul>
+<p class="muted">For beginner-to-mid interviews, understand the first three well; recognise conditional and mapped types and know where they are useful.</p></section>
+<section class="section" id="classes"><h2>11. Classes & OOP</h2>
+<pre><code>class Account {
+  constructor(
+    public readonly id: number,
+    private balance: number
+  ) {}
+
+  deposit(amount: number): void {
+    this.balance += amount;
+  }
+
+  getBalance(): number {
+    return this.balance;
+  }
+}
+
+abstract class Shape {
+  abstract area(): number;
+}
+class Circle extends Shape {
+  constructor(private radius: number) { super(); }
+  area(): number { return Math.PI * this.radius ** 2; }
+}</code></pre>
+<ul><li><code>public</code>: accessible anywhere (default).</li><li><code>private</code>: accessible within the class (TypeScript compile-time access control).</li><li><code>protected</code>: class and subclasses.</li><li><code>readonly</code>: cannot be reassigned after initialization.</li><li><code>abstract</code>: base class/member that requires subclass implementation.</li><li><code>implements</code>: class promises to satisfy an interface.</li></ul>
+<p><b>Parameter properties</b> let constructor modifiers declare and initialise class properties in one step.</p></section>
+<section class="section" id="modules"><h2>12. Modules & imports</h2>
+<pre><code>// user.ts
+export interface User { id: number; name: string }
+export const appName = "Learning Hub";
+export default function getUser() { /* ... */ }
+
+// app.ts
+import getUser, { appName, type User } from "./user";
+import type { User as UserModel } from "./models/user";</code></pre>
+<p>Use <code>export</code> to expose values/types and <code>import</code> to consume them. <code>import type</code> makes a type-only dependency explicit. Module behaviour and resolution depend on <code>module</code>, <code>moduleResolution</code>, package settings, and the runtime/bundler.</p>
+<div class="callout yellow"><span class="tag high">REMEMBER</span> Types and interfaces are erased from emitted JavaScript. You cannot use an interface as a runtime value or with <code>instanceof</code>.</div></section>
+<section class="section" id="realworld"><h2>13. Real-world frontend & backend patterns</h2>
+<h3>API response typing</h3><pre><code>interface Product { id: number; title: string; price: number }
+interface ApiResponse&lt;T&gt; {
+  data: T;
+  total: number;
+}
+async function getProducts(): Promise&lt;ApiResponse&lt;Product[]&gt;&gt; {
+  const response = await fetch("/api/products");
+  if (!response.ok) throw new Error("Request failed");
+  return response.json() as Promise&lt;ApiResponse&lt;Product[]&gt;&gt;;
+}</code></pre>
+<p><b>Important:</b> the assertion above only tells TypeScript what you expect. It does not validate the JSON payload. Validate untrusted API data at runtime before relying on it.</p>
+<h3>Frontend component props</h3><pre><code>type ButtonProps = {
+  label: string;
+  disabled?: boolean;
+  onClick: () =&gt; void;
+};
+function Button({ label, disabled = false, onClick }: ButtonProps) {
+  return &lt;button disabled={disabled} onClick={onClick}&gt;{label}&lt;/button&gt;;
+}</code></pre>
+<h3>Backend request / DTO types</h3><pre><code>type CreateUserDto = {
+  name: string;
+  email: string;
+};
+type UpdateUserDto = Partial&lt;CreateUserDto&gt;;
+
+function createUser(input: CreateUserDto) {
+  // validate input at runtime, then persist
+}</code></pre>
+<h3>Async function types</h3><pre><code>async function findUser(id: number): Promise&lt;User | null&gt; {
+  // fetch from database
+  return null;
+}</code></pre>
+<div class="callout green"><span class="tag prod">PRODUCTION</span> Keep separate types where their responsibilities differ: database model, API response, request DTO, and UI view model. Avoid blindly exposing database entities to clients.</div></section>
+<section class="section" id="mistakes"><h2>14. Common mistakes & best practices</h2>
+<div class="grid">
+<div class="tile"><h3><span class="tag must">Avoid</span> Overusing <code>any</code></h3>Prefer precise types or <code>unknown</code> plus narrowing.</div>
+<div class="tile"><h3><span class="tag must">Avoid</span> Trusting assertions</h3><code>as SomeType</code> does not validate data at runtime.</div>
+<div class="tile"><h3><span class="tag high">Prefer</span> Strict mode</h3>Enable <code>strict</code> and handle nullable values.</div>
+<div class="tile"><h3><span class="tag high">Prefer</span> Inference</h3>Don't annotate every obvious local variable unnecessarily.</div>
+<div class="tile"><h3><span class="tag high">Prefer</span> Literal unions</h3>Use explicit states rather than unrelated booleans.</div>
+<div class="tile"><h3><span class="tag prod">Production</span> Runtime validation</h3>Validate user input, API payloads, environment variables, and external data.</div>
+</div>
+<p><b>Remember:</b> TypeScript improves correctness during development; it does not replace tests, input validation, error handling, or security controls.</p></section>
+<section class="section" id="interview"><h2>15. Common interview questions</h2>
+<details open><summary>1. What is the difference between JavaScript and TypeScript?</summary><p>JavaScript is the runtime language. TypeScript adds a static type system and compiles to JavaScript; type annotations are erased.</p></details>
+<details><summary>2. What is type inference?</summary><p>TypeScript automatically determines a type from a value or context, so you don't need to annotate every variable.</p></details>
+<details><summary>3. Difference between any and unknown?</summary><p><code>any</code> disables checking. <code>unknown</code> accepts any value but requires narrowing before operations.</p></details>
+<details><summary>4. Difference between interface and type?</summary><p>Both can describe object shapes. Interfaces support declaration merging and extension; type aliases can represent unions, intersections, primitives, tuples, and more.</p></details>
+<details><summary>5. What are union and intersection types?</summary><p><code>A | B</code> means a value can be either A or B. <code>A &amp; B</code> combines requirements from both types.</p></details>
+<details><summary>6. What is type narrowing?</summary><p>Refining a broad type using checks such as <code>typeof</code>, <code>in</code>, <code>instanceof</code>, equality, or custom predicates.</p></details>
+<details><summary>7. What are generics and why use them?</summary><p>Generics parameterise types, allowing reusable functions/classes while preserving the relationship between input and output types.</p></details>
+<details><summary>8. What is a generic constraint?</summary><p><code>&lt;T extends X&gt;</code> restricts T to types assignable to X, so the generic code can safely use X's members.</p></details>
+<details><summary>9. What are utility types?</summary><p>Built-in type transformations such as <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>, <code>Readonly</code>, and <code>ReturnType</code>.</p></details>
+<details><summary>10. What is the difference between never, void, and undefined?</summary><p><code>void</code> describes a function with no meaningful return. <code>undefined</code> is a value/type. <code>never</code> represents values that never occur, such as a function that always throws or an impossible branch.</p></details>
+<details><summary>11. What is a type assertion?</summary><p>It tells the compiler to treat an expression as a particular type. It is removed at compile time and performs no runtime check.</p></details>
+<details><summary>12. What is a discriminated union?</summary><p>A union whose variants share a literal discriminator property. Checking that property narrows the value to the corresponding variant.</p></details>
+<details><summary>13. What does strict mode do?</summary><p>Enables a group of stronger type-checking options, including checks that reduce implicit any and null-related errors.</p></details>
+<details><summary>14. Does TypeScript validate API responses?</summary><p>No. Types are compile-time only. External data needs runtime validation before being trusted.</p></details>
+<details><summary>15. What is the difference between extends and implements?</summary><p><code>extends</code> inherits/combines from a base class or interface. <code>implements</code> checks that a class satisfies an interface or object type contract.</p></details>
+<details><summary>16. What are keyof and typeof?</summary><p><code>keyof</code> creates a union of property keys. In type positions, <code>typeof</code> derives a type from an existing value.</p></details>
+<details><summary>17. What is the satisfies operator?</summary><p>It checks that an expression conforms to a type without replacing its more specific inferred type.</p></details>
+<details><summary>18. How do you type an async function?</summary><p>Annotate its return as <code>Promise&lt;T&gt;</code>, for example <code>async function load(): Promise&lt;User[]&gt;</code>.</p></details>
+<h3>Mini coding prompts to practise</h3><ul><li>Write a generic <code>first&lt;T&gt;(items: T[]): T | undefined</code>.</li><li>Create a discriminated union for loading, success, and error states.</li><li>Build an <code>UpdateUser</code> type from <code>User</code> using <code>Partial</code> and <code>Pick</code>.</li><li>Write a custom type guard that checks whether an unknown value is a User.</li><li>Type an API function that returns <code>Promise&lt;ApiResponse&lt;Product[]&gt;&gt;</code>.</li></ul></section>
+<section class="section" id="checklist"><h2>16. Last-minute revision checklist</h2>
+<ul><li>☐ Explain TypeScript, compilation, and type erasure.</li><li>☐ Know primitives, arrays, tuples, literals, any, unknown, void, never.</li><li>☐ Explain type vs interface, optional and readonly properties.</li><li>☐ Use union, intersection, and discriminated unions.</li><li>☐ Narrow using typeof, in, instanceof, and custom predicates.</li><li>☐ Type function parameters, returns, callbacks, overloads, and async functions.</li><li>☐ Write generic functions and generic constraints.</li><li>☐ Know Partial, Pick, Omit, Record, Readonly, ReturnType, Parameters, Awaited.</li><li>☐ Understand keyof, typeof, indexed access, satisfies, mapped and conditional types.</li><li>☐ Explain strict mode, strictNullChecks, and runtime validation.</li></ul>
+<div class="callout red"><b>Priority order for interviews:</b> everyday types → type/interface → unions → narrowing → functions → generics → utility types → real-world API typing → advanced operators.</div></section>
+<section class="section" id="resources"><h2>Official learning resources</h2><ul><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noreferrer">TypeScript Handbook introduction</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/" target="_blank" rel="noreferrer">Official TypeScript Handbook</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" target="_blank" rel="noreferrer">Everyday Types</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noreferrer">Narrowing</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html" target="_blank" rel="noreferrer">More on Functions</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html" target="_blank" rel="noreferrer">Generics</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html" target="_blank" rel="noreferrer">Utility Types</a></li><li><a href="https://roadmap.sh/typescript" target="_blank" rel="noreferrer">roadmap.sh TypeScript roadmap</a></li><li><a href="https://www.typescriptlang.org/play" target="_blank" rel="noreferrer">TypeScript Playground</a></li></ul><p class="muted">This is a quick beginner-to-mid-level revision handbook, not a complete language specification. Use the official handbook for edge cases and deeper details.</p></section>
+</main></div><footer>Developer Interview Prep · TypeScript quick handbook · Use this as a revision companion alongside the official documentation.</footer>
+</body></html>
