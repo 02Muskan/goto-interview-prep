@@ -16,6 +16,8 @@ A practical reference for understanding TypeScript concepts, important topics, a
 
 👉 [Explore TypeScript Handbook](https://02muskan.github.io/goto-interview-prep/typescript/)
 
+
+- [Flutter Handbook](https://02muskan.github.io/goto-interview-prep/flutter/) – Dart fundamentals, widgets, layouts, state management, navigation, APIs, and mobile app development.
 ## 🚧 Coming Soon
 
 More handbooks will be added covering:
