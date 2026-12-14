@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f3">
+  <title>Interview Prep Studio</title>
+  <style>
+    :root {
+      --ink: #302632;
+      --muted: #776c76;
+      --rose: #e8a5b8;
+      --rose-deep: #a94f70;
+      --peach: #f7c6a8;
+      --yellow: #f5dc8c;
+      --green: #b8d6bd;
+      --paper: #fffaf6;
+      --line: #f0e2dc;
+      --shadow: 0 18px 48px rgba(89, 54, 69, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(232,165,184,.23), transparent 34rem),
+        radial-gradient(ellipse at 100% 10%, rgba(245,220,140,.24), transparent 30rem),
+        #fffaf6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:24px 0 22px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:-.04em; }
+    .brand-mark {
+      width:42px; height:42px; display:grid; place-items:center; border-radius:14px;
+      color:#fff; font-size:20px; background:linear-gradient(140deg,#b85d7b,#e8a5b8);
+      box-shadow:0 7px 18px rgba(184,93,123,.22);
+    }
+    .brand small { display:block; margin-top:-3px; color:var(--muted); font-size:10px; font-weight:650; letter-spacing:.13em; text-transform:uppercase; }
+    .header-tag { padding:8px 13px; border:1px solid #f0e0dc; border-radius:99px; background:rgba(255,255,255,.72); color:#846c78; font-size:12px; font-weight:700; }
+    .hero {
+      position:relative; overflow:hidden; isolation:isolate; padding:clamp(34px,6vw,68px);
+      border:1px solid rgba(255,255,255,.85); border-radius:30px;
+      background:linear-gradient(112deg,#f9d6c5 0%,#f4d4df 54%,#f8e9b9 100%);
+      box-shadow:var(--shadow);
+    }
+    .hero:before,.hero:after { content:""; position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.55); border-radius:50%; }
+    .hero:before { width:330px; height:330px; right:-65px; top:-160px; }
+    .hero:after { width:235px; height:235px; right:5px; top:-112px; }
+    .hero-content { max-width:670px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:99px; background:rgba(255,255,255,.65); color:#88536a; font-size:11px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:20px 0 14px; max-width:650px; font-size:clamp(2.5rem,6.5vw,4.65rem); line-height:1.02; letter-spacing:-.075em; }
+    h1 span { color:#9f4d6b; }
+    .hero p { max-width:570px; margin:0; color:#685761; font-size:clamp(15px,2vw,17px); }
+    .hero-bottom { display:flex; flex-wrap:wrap; gap:10px; margin-top:27px; }
+    .hero-chip { padding:8px 12px; border:1px solid rgba(255,255,255,.65); border-radius:10px; background:rgba(255,255,255,.42); color:#68545e; font-size:12px; font-weight:750; }
+    .section-top { display:flex; align-items:end; justify-content:space-between; gap:18px; margin:44px 0 18px; }
+    .section-kicker { color:var(--rose-deep); font-size:10px; font-weight:850; letter-spacing:.16em; text-transform:uppercase; }
+    h2 { margin:3px 0 0; font-size:clamp(22px,3vw,28px); letter-spacing:-.055em; }
+    .section-desc { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .available-count { padding:7px 11px; border-radius:99px; background:#f7e8e9; color:#96566d; font-size:11px; font-weight:800; white-space:nowrap; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .book-card {
+      position:relative; display:flex; flex-direction:column; min-height:246px; overflow:hidden;
+      padding:24px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.88);
+      box-shadow:0 8px 24px rgba(75,48,61,.045); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+    }
+    .book-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#e9c4cd; }
+    .book-card:after { content:""; position:absolute; width:140px; height:140px; right:-65px; bottom:-78px; border-radius:50%; background:var(--wash); opacity:.55; }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .book-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:17px; font-size:19px; font-weight:900; color:#62424f; background:var(--wash); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7); }
+    .status { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:99px; background:#edf5ec; color:#507452; font-size:10px; font-weight:850; }
+    .status:before { content:""; width:6px; height:6px; border-radius:50%; background:#6da274; }
+    .book-card h3 { margin:19px 0 5px; font-size:21px; letter-spacing:-.045em; }
+    .book-card p { max-width:440px; margin:0; color:var(--muted); font-size:13px; }
+    .card-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:21px; }
+    .topic-label { color:#9a8b92; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .open-btn { display:inline-flex; align-items:center; gap:9px; padding:10px 14px; border-radius:11px; background:#3b3039; color:#fff; font-size:12px; font-weight:800; text-decoration:none; transition:background .2s,gap .2s; }
+    .open-btn:hover { background:#a34f6d; gap:13px; }
+    .open-btn span { font-size:16px; line-height:10px; }
+    .coming-card { min-height:178px; padding:20px 22px; border:1px dashed #e8d8d4; border-radius:20px; background:rgba(255,255,255,.52); }
+    .coming-title { display:flex; align-items:center; gap:11px; }
+    .coming-icon { width:39px; height:39px; display:grid; place-items:center; border-radius:13px; background:var(--wash); color:#725c68; font-weight:900; }
+    .coming-title h3 { margin:0; font-size:15px; letter-spacing:-.025em; }
+    .soon { margin-left:auto; padding:5px 8px; border-radius:99px; background:#f3efed; color:#93868c; font-size:9px; font-weight:850; text-transform:uppercase; letter-spacing:.06em; }
+    .coming-card p { margin:12px 0 0 50px; color:var(--muted); font-size:12px; }
+    .tip { display:flex; gap:13px; align-items:flex-start; margin:27px 0 48px; padding:18px 20px; border:1px solid #f0dfb4; border-radius:17px; background:linear-gradient(100deg,rgba(255,241,198,.62),rgba(255,255,255,.65)); color:#6c6047; font-size:12px; }
+    .tip-icon { flex:0 0 29px; width:29px; height:29px; display:grid; place-items:center; border-radius:10px; background:#f5df9f; }
+    .tip strong { color:#4e4432; }
+    footer { display:flex; justify-content:space-between; gap:15px; padding:20px 0 28px; border-top:1px solid var(--line); color:#968992; font-size:11px; }
+    @media(max-width:700px) {
+      .wrap { width:calc(100% - 28px); }
+      header { padding:17px 0; }
+      .header-tag { display:none; }
+      .hero { padding:35px 24px; border-radius:23px; }
+      .hero:before { right:-210px; }
+      .hero:after { right:-150px; }
+      .grid { grid-template-columns:1fr; }
+      .section-top { margin-top:34px; }
+      .book-card { min-height:230px; }
+      footer { flex-direction:column; gap:4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>Interview Prep Studio<small>Developer learning library</small></div>
+      </div>
+      <div class="header-tag">LEARN &nbsp;·&nbsp; REVISE &nbsp;·&nbsp; PRACTICE</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">✧ Your personal prep space</div>
+          <h1>Build skills.<br><span>Own your next interview.</span></h1>
+          <p>Everything you need to revise developer concepts in one organised place. Open a handbook, explore the topics, and prepare at your own pace.</p>
+          <div class="hero-bottom">
+            <span class="hero-chip">✦ Clear explanations</span>
+            <span class="hero-chip">✦ Important topics highlighted</span>
+            <span class="hero-chip">✦ Interview-focused notes</span>
+            <a class="hero-chip" href="./flutter/" style="text-decoration:none;color:#68545e">↗ Open Flutter handbook</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-top">
+          <div>
+            <div class="section-kicker">Your study collection</div>
+            <h2>Explore handbooks</h2>
+            <p class="section-desc">Choose a subject to open its complete handbook.</p>
+          </div>
+          <div class="available-count">03 READY TO EXPLORE</div>
+        </div>
+
+        <div class="grid">
+          <article class="book-card" style="--wash:#f8d6c4">
+            <div class="card-head">
+              <div class="book-icon">N</div>
+              <span class="status">Available</span>
+            </div>
+            <h3>Next.js Handbook</h3>
+            <p>App Router, layouts, routing, rendering, data fetching, caching, optimisation, and interview questions.</p>
+            <div class="card-foot">
+              <span class="topic-label">Frontend · Framework</span>
+              <a class="open-btn" href="./nextjs/">Open handbook <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="book-card" style="--wash:#f3d5e1">
+            <div class="card-head">
+              <div class="book-icon">TS</div>
+              <span class="status">Available</span>
+            </div>
+            <h3>TypeScript Handbook</h3>
+            <p>Types, interfaces, generics, utility types, narrowing, advanced concepts, and practical examples.</p>
+            <div class="card-foot">
+              <span class="topic-label">Language · Fundamentals</span>
+              <a class="open-btn" href="./typescript/">Open handbook <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="book-card" style="--wash:#f8e9b9">
+            <div class="card-head">
+              <div class="book-icon">FL</div>
+              <span class="status">Available</span>
+            </div>
+            <h3>Flutter Handbook</h3>
+            <p>Dart fundamentals, widgets, layouts, state management, navigation, APIs, storage, testing, and app deployment.</p>
+            <div class="card-foot">
+              <span class="topic-label">Mobile · Framework</span>
+              <a class="open-btn" href="./flutter/">Open handbook <span>→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-top" style="margin-top:35px">
+          <div>
+            <div class="section-kicker">What's next</div>
+            <h2>More topics coming soon</h2>
+            <p class="section-desc">Your learning library can grow as you add more handbooks.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="coming-card" style="--wash:#f8e9b9">
+            <div class="coming-title"><div class="coming-icon">JS</div><h3>JavaScript</h3><span class="soon">Coming soon</span></div>
+            <p>Core concepts, closures, promises, async/await, event loop, and coding questions.</p>
+          </article>
+          <article class="coming-card" style="--wash:#dcecf3">
+            <div class="coming-title"><div class="coming-icon">⚛</div><h3>React</h3><span class="soon">Coming soon</span></div>
+            <p>Components, hooks, state management, performance, and common interview patterns.</p>
+          </article>
+          <article class="coming-card" style="--wash:#dcebdc">
+            <div class="coming-title"><div class="coming-icon">N</div><h3>Node.js & Backend</h3><span class="soon">Coming soon</span></div>
+            <p>APIs, authentication, middleware, databases, and backend fundamentals.</p>
+          </article>
+          <article class="coming-card" style="--wash:#e8def4">
+            <div class="coming-title"><div class="coming-icon">⌘</div><h3>System Design</h3><span class="soon">Coming soon</span></div>
+            <p>Architecture basics, scalability, caching, queues, and real-world design discussions.</p>
+          </article>
+        </div>
+
+        <aside class="tip">
+          <div class="tip-icon">✎</div>
+          <div><strong>Adding a new handbook is simple.</strong><br>
+            Create a folder in the repository (for example, <code>javascript/</code>), add its <code>index.html</code>, then copy one handbook card in this homepage and update its title, description, and folder link. The new handbook will appear here as a clickable card.</div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>✦ Made for focused learning and confident interviews</span>
+      <span>Keep learning. Keep growing.</span>
+    </footer>
+  </div>
+</body>
+</html>
