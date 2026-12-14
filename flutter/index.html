@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Handbook | Developer Interview Prep</title>
+<style>
+:root{
+ --ink:#332b35;--muted:#756b76;--paper:#fffaf6;--white:#fff;
+ --peach:#ffe0cf;--rose:#f5b9c7;--pink:#f8dce5;--yellow:#ffe9a8;
+ --accent:#bd647d;--accent-dark:#87465d;--line:#eedbd7;
+ --shadow:0 12px 32px rgba(94,57,69,.09);--code:#302b36;--code-text:#f8edf2;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent-dark);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,250,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1200px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:850;letter-spacing:-.4px}.brand span{color:var(--accent)}
+.toplinks{display:flex;gap:18px;font-size:13px;font-weight:650}.toplinks a{color:var(--muted)}
+.hero{background:linear-gradient(125deg,#ffe2d2 0%,#f8dce5 54%,#fff0bd 100%);padding:64px 22px 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(189,100,125,.18);border-radius:50%;right:8%;top:-130px;box-shadow:0 0 0 30px rgba(255,255,255,.12),0 0 0 65px rgba(255,255,255,.1)}
+.hero-inner{max-width:1120px;margin:auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent-dark)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2.6px;margin:18px 0 14px;max-width:780px}
+.hero p{max-width:720px;color:#5d505b;font-size:17px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;font-weight:750;font-size:13px;background:var(--accent-dark);color:white}
+.btn.secondary{background:rgba(255,255,255,.65);color:var(--accent-dark);border:1px solid rgba(135,70,93,.2)}
+.layout{max-width:1200px;margin:30px auto;padding:0 22px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px}
+.sidebar{position:sticky;top:75px;align-self:start;max-height:calc(100vh - 95px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.sidebar strong{display:block;margin:0 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent-dark)}
+.sidebar a{display:block;padding:6px 8px;border-radius:8px;font-size:12.5px;color:#625762}
+.sidebar a:hover{background:#fff0ed;text-decoration:none}
+main{min-width:0}
+.introgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:18px;color:var(--accent-dark)}.stat small{color:var(--muted)}
+.section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:0 0 22px;box-shadow:var(--shadow)}
+.section h2{font-size:26px;letter-spacing:-.7px;margin:0 0 6px;line-height:1.2}
+.section h3{font-size:18px;margin:23px 0 7px;letter-spacing:-.25px}
+.section h4{font-size:14px;margin:16px 0 5px}
+.kicker{font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 18px}
+.callout{border-left:4px solid var(--accent);background:#fff2f0;padding:13px 15px;border-radius:0 12px 12px 0;margin:15px 0}
+.tip{background:#fff8df;border:1px solid #f2e3ae;border-radius:12px;padding:12px 14px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdfb}
+.mini h4{margin:0 0 5px}.mini p{margin:0;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fff3ef;color:var(--accent-dark);font-size:12px}
+pre{background:var(--code);color:var(--code-text);padding:17px;border-radius:14px;overflow:auto;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+:not(pre)>code{background:#fff0ed;color:#87465d;padding:2px 5px;border-radius:5px}
+.diagram{border:1px solid var(--line);background:linear-gradient(135deg,#fffaf8,#fff6ed);padding:18px;border-radius:16px;margin:14px 0;overflow-x:auto}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.node{min-width:105px;text-align:center;background:#fff;border:1.5px solid #dfa6b4;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:750;box-shadow:0 4px 12px rgba(80,40,60,.05)}
+.node.peach{background:#fff0e6;border-color:#e7b79b}.node.yellow{background:#fff7d9;border-color:#e7d18a}.node.pink{background:#fdebf1}
+.arrow{font-size:20px;color:var(--accent);font-weight:900}
+.tree{display:flex;flex-direction:column;align-items:center;gap:8px}.tree .children{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tree .stem{height:18px;border-left:2px solid #d89aaa}
+.wire{max-width:660px;margin:10px auto;border:2px solid #c7a6ae;border-radius:20px;background:#fff;padding:12px;box-shadow:0 8px 18px rgba(70,40,50,.08)}
+.wirehead{height:26px;background:#f7dce4;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;padding:0 10px;font-size:10px;font-weight:800;color:#80465a}
+.wirebanner{height:92px;border-radius:10px;background:linear-gradient(120deg,#ffe1d2,#fff0b9);display:flex;align-items:center;justify-content:center;font-weight:800;color:#855366;margin-bottom:10px}
+.wirecards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.wirecard{border:1px dashed #d4aeb8;border-radius:9px;height:60px;display:flex;align-items:center;justify-content:center;color:#927b83;font-size:11px}
+.wirebtn{background:#bd647d;color:white;text-align:center;padding:9px;border-radius:8px;font-size:11px;font-weight:800;margin-top:9px}
+.pill{display:inline-block;background:#fff0ed;border:1px solid #f0d5d6;color:#87465d;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:750;margin:2px}
+.checklist{padding-left:20px}.checklist li{margin:6px 0}
+.quiz{background:#fff8e3;border:1px solid #f0dfa8;border-radius:15px;padding:16px}
+.quiz button{border:1px solid #d9b7a7;background:white;border-radius:8px;padding:7px 10px;margin:5px;cursor:pointer;color:var(--ink)}
+.quiz .answer{font-weight:700;color:#2d7250;margin-top:8px;min-height:24px}
+footer{text-align:center;padding:30px 20px 45px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{columns:2}.introgrid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:600px){.toplinks{display:none}.hero{padding:45px 18px}.layout{padding:0 13px;margin:18px auto}.section{padding:19px}.grid2,.grid3{grid-template-columns:1fr}.introgrid{grid-template-columns:1fr}.section h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner"><div class="brand">Developer <span>Interview Prep</span></div><div class="toplinks"><a href="#roadmap">Learning path</a><a href="#widgets">Widgets</a><a href="#practice">Practice</a></div></div></header>
+<section class="hero"><div class="hero-inner">
+<span class="eyebrow">Flutter • Beginner to interview-ready</span>
+<h1>Flutter Handbook</h1>
+<p>A practical learning guide to building cross-platform apps with Flutter and Dart. Learn the mental models first, then connect widgets, layouts, navigation, state, APIs, storage, testing and release workflows through examples and diagrams.</p>
+<div class="hero-actions"><a class="btn" href="#roadmap">Start learning ↓</a><a class="btn secondary" href="#quick-reference">Quick reference</a></div>
+</div></section>
+<div class="layout">
+<aside class="sidebar"><strong>On this page</strong><nav>
+<a href="#overview">01 · Flutter overview</a><a href="#setup">02 · Setup & project</a><a href="#dart">03 · Dart essentials</a><a href="#architecture">04 · App architecture</a><a href="#widgets">05 · Widget system</a><a href="#layout">06 · Layout & responsive UI</a><a href="#lifecycle">07 · Build & lifecycle</a><a href="#state">08 · State management</a><a href="#navigation">09 · Navigation</a><a href="#forms">10 · Forms & input</a><a href="#async">11 · Async & APIs</a><a href="#storage">12 · Local storage</a><a href="#platform">13 · Device features</a><a href="#themes">14 · Themes & animation</a><a href="#quality">15 · Testing & debugging</a><a href="#release">16 · Build & release</a><a href="#patterns">17 · Common patterns</a><a href="#roadmap">18 · Learning roadmap</a><a href="#practice">19 · Interview practice</a><a href="#quick-reference">20 · Cheat sheet</a><a href="#sources">References</a>
+</nav></aside>
+<main>
+<div class="introgrid"><div class="stat"><b>One codebase</b><small>Android, iOS, web and desktop targets</small></div><div class="stat"><b>Dart language</b><small>Typed, object-oriented and async-friendly</small></div><div class="stat"><b>Widget-driven UI</b><small>Compose screens from reusable building blocks</small></div></div>
+
+<section class="section" id="overview"><div class="kicker">01 · Foundations</div><h2>What is Flutter?</h2><p class="lead">Flutter is Google's open-source UI toolkit for building applications from a shared Dart codebase. It provides a widget framework, rendering pipeline, tooling and platform integrations.</p>
+<div class="grid2"><div class="mini"><h4>Why teams use it</h4><ul><li>Share most UI and application logic across platforms.</li><li>Hot reload speeds up UI iteration.</li><li>Rich composable widgets and custom rendering.</li><li>Packages and plugins connect to platform capabilities.</li></ul></div><div class="mini"><h4>What Flutter is not</h4><ul><li>It is not a programming language; Dart is the language.</li><li>It does not mean every platform-specific feature is automatically available.</li><li>One codebase does not remove the need to test on target devices.</li></ul></div></div>
+<h3>Flutter vs Dart vs native platform code</h3><table><tr><th>Part</th><th>Responsibility</th><th>Example</th></tr><tr><td>Dart</td><td>Language used to write app logic and UI declarations</td><td>Classes, functions, async/await</td></tr><tr><td>Flutter framework</td><td>Widgets, layout, gestures, animation, navigation APIs</td><td><code>Scaffold</code>, <code>Row</code>, <code>Navigator</code></td></tr><tr><td>Engine / embedder</td><td>Rendering, text, runtime and platform integration</td><td>Drawing frames and connecting to Android/iOS</td></tr><tr><td>Platform APIs</td><td>Native capabilities exposed through plugins or platform channels</td><td>Camera, location, notifications</td></tr></table>
+<div class="callout"><b>Interview explanation:</b> Flutter lets developers compose UI with widgets and run Dart application code across multiple platforms. Flutter handles rendering and communicates with platform services when native capabilities are needed.</div></section>
+
+<section class="section" id="setup"><div class="kicker">02 · Getting started</div><h2>Install, create and run a project</h2><p>Typical setup: install the Flutter SDK, configure an editor (VS Code or Android Studio), install platform tooling, accept Android licenses if targeting Android, then verify the environment.</p>
+<pre>flutter doctor
+flutter create my_first_app
+cd my_first_app
+flutter run
+flutter analyze
+flutter test</pre>
+<h3>Important project folders</h3><table><tr><th>Path</th><th>Purpose</th></tr><tr><td><code>lib/</code></td><td>Main Dart application code; usually starts at <code>main.dart</code>.</td></tr><tr><td><code>test/</code></td><td>Automated Dart/Flutter tests.</td></tr><tr><td><code>android/</code>, <code>ios/</code></td><td>Native platform project files and configuration.</td></tr><tr><td><code>web/</code>, <code>macos/</code>, etc.</td><td>Platform-specific runner/configuration when enabled.</td></tr><tr><td><code>pubspec.yaml</code></td><td>Package dependencies, assets, fonts and project metadata.</td></tr><tr><td><code>build/</code></td><td>Generated build output; usually not edited manually.</td></tr></table>
+<h3>pubspec.yaml essentials</h3><pre>name: starter_app
+description: A Flutter learning project
+environment:
+  sdk: '>=3.0.0 &lt;4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/</pre>
+<p>After changing dependencies, run <code>flutter pub get</code>. Commit the lockfile for application projects so collaborators resolve consistent package versions.</p>
+<div class="tip"><b>Tooling note:</b> Exact SDK requirements change. Use the official Flutter installation guide and <code>flutter doctor</code> rather than copying old setup instructions blindly.</div></section>
+
+<section class="section" id="dart"><div class="kicker">03 · Language foundation</div><h2>Dart essentials for Flutter</h2><p class="lead">You write Flutter apps in Dart. Learn the language basics before trying to understand large widget trees.</p>
+<div class="grid2"><div class="mini"><h4>Variables & types</h4><p><code>var</code> infers a type; <code>final</code> is assigned once; <code>const</code> is a compile-time constant. Common types: <code>int</code>, <code>double</code>, <code>String</code>, <code>bool</code>, <code>List</code>, <code>Map</code>.</p></div><div class="mini"><h4>Null safety</h4><p>Types are non-nullable by default. <code>String?</code> can hold null. Use <code>??</code>, <code>?.</code>, null checks and careful assertions instead of assuming a value exists.</p></div><div class="mini"><h4>Functions & classes</h4><p>Functions can be values and accept named/optional parameters. Classes define fields, constructors, methods and inheritance/implementation.</p></div><div class="mini"><h4>Collections & control flow</h4><p>Use lists, sets and maps; loops, conditionals, collection-if and collection-for are common in widget children.</p></div></div>
+<pre>// Variables and null safety
+final String userName = 'Asha';
+const int maxRetries = 3;
+String? nickname;
+final displayName = nickname ?? userName;
+
+// Function with named parameters
+int add({required int a, int b = 0}) => a + b;
+
+// Class
+class User {
+  final String id;
+  final String name;
+  const User({required this.id, required this.name});
+}</pre>
+<h3>Async programming</h3><p><code>Future&lt;T&gt;</code> represents one value that will be available later. <code>Stream&lt;T&gt;</code> represents multiple asynchronous values over time. Use <code>async</code>/<code>await</code> to write asynchronous code in a readable sequence.</p>
+<pre>Future&lt;String&gt; loadMessage() async {
+  await Future.delayed(const Duration(seconds: 1));
+  return 'Loaded';
+}</pre>
+<h3>Other Dart concepts worth knowing</h3><ul><li>Enums model a fixed set of states.</li><li>Mixins reuse behavior across classes.</li><li>Abstract classes define contracts; interfaces are implemented with <code>implements</code>.</li><li>Generics make reusable, type-safe classes and functions.</li><li>Extension methods add helper APIs without modifying the original type.</li><li>Records and pattern matching can simplify data handling in modern Dart.</li></ul></section>
+
+<section class="section" id="architecture"><div class="kicker">04 · Mental model</div><h2>How a Flutter app is structured</h2><p>Most apps have an entry point, a root app widget, screens, reusable widgets, data/state logic and services that talk to external systems.</p>
+<div class="diagram"><div class="tree"><div class="node yellow">main() · runApp()</div><div class="stem"></div><div class="node peach">App root · MaterialApp / CupertinoApp</div><div class="stem"></div><div class="node pink">Screen / Page widgets</div><div class="stem"></div><div class="children"><div class="node">Reusable UI widgets</div><div class="node">State / ViewModel</div><div class="node">Navigation</div></div><div class="stem"></div><div class="children"><div class="node peach">Repository</div><div class="node peach">API / local data service</div><div class="node peach">Platform plugin</div></div></div></div>
+<p><b>Separation of concerns:</b> UI displays state and forwards user events. State logic coordinates changes. Repositories/services handle data access. This makes code easier to test and maintain.</p>
+<h3>Simple entry point</h3><pre>import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Learning App',
+      home: const HomeScreen(),
+    );
+  }
+}</pre></section>
+
+<section class="section" id="widgets"><div class="kicker">05 · Core concept</div><h2>Widgets: the building blocks</h2><p class="lead">In Flutter, almost everything in the UI is a widget: layout, text, padding, alignment, interaction, styling and even app-level configuration.</p>
+<h3>Widget tree</h3><div class="diagram"><div class="tree"><div class="node yellow">MaterialApp</div><div class="stem"></div><div class="node peach">Scaffold</div><div class="stem"></div><div class="children"><div class="node pink">AppBar</div><div class="node pink">Body</div><div class="node pink">FloatingActionButton</div></div><div class="stem"></div><div class="node">Column</div><div class="stem"></div><div class="children"><div class="node">Text</div><div class="node">Image</div><div class="node">ElevatedButton</div></div></div></div>
+<h3>StatelessWidget vs StatefulWidget</h3><table><tr><th>StatelessWidget</th><th>StatefulWidget</th></tr><tr><td>Configuration is immutable; no mutable State object owned by this widget.</td><td>Has a separate State object that can change over time.</td></tr><tr><td>Good for UI derived only from constructor inputs or inherited data.</td><td>Good when the widget owns changing local state such as a selected tab or text visibility.</td></tr><tr><td>Rebuilds when its inputs/dependencies cause it to rebuild.</td><td>Calling <code>setState</code> schedules a rebuild of its State subtree.</td></tr></table>
+<pre>class Greeting extends StatelessWidget {
+  const Greeting({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Text('Hello Flutter');
+  }
+}
+
+class Counter extends StatefulWidget {
+  const Counter({super.key});
+
+  @override
+  State&lt;Counter&gt; createState() => _CounterState();
+}
+
+class _CounterState extends State&lt;Counter&gt; {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      Text('Count: $count'),
+      ElevatedButton(
+        onPressed: () => setState(() => count++),
+        child: const Text('Add'),
+      ),
+    ]);
+  }
+}</pre>
+<h3>Frequently used widgets</h3><div class="grid3"><div class="mini"><h4>App structure</h4><p><code>MaterialApp</code>, <code>CupertinoApp</code>, <code>Scaffold</code>, <code>AppBar</code>, <code>SafeArea</code></p></div><div class="mini"><h4>Content</h4><p><code>Text</code>, <code>Image</code>, <code>Icon</code>, <code>RichText</code>, <code>CircleAvatar</code></p></div><div class="mini"><h4>Interaction</h4><p><code>ElevatedButton</code>, <code>IconButton</code>, <code>GestureDetector</code>, <code>InkWell</code></p></div><div class="mini"><h4>Layout</h4><p><code>Row</code>, <code>Column</code>, <code>Stack</code>, <code>Wrap</code>, <code>Container</code></p></div><div class="mini"><h4>Scrolling</h4><p><code>ListView</code>, <code>GridView</code>, <code>SingleChildScrollView</code>, <code>PageView</code></p></div><div class="mini"><h4>Feedback</h4><p><code>SnackBar</code>, <code>AlertDialog</code>, <code>CircularProgressIndicator</code></p></div></div></section>
+
+<section class="section" id="layout"><div class="kicker">06 · UI composition</div><h2>Layouts, constraints and responsive design</h2><p>Flutter layout is constraint-based. Parent widgets pass constraints down, children choose a size within those constraints, and parents position children. Understanding constraints helps debug overflow and unbounded-size errors.</p>
+<div class="diagram"><div class="flow"><div class="node peach">Parent constraints<br><small>min / max width & height</small></div><div class="arrow">→</div><div class="node pink">Child chooses size</div><div class="arrow">→</div><div class="node yellow">Parent positions child</div></div></div>
+<h3>Core layout widgets</h3><table><tr><th>Widget</th><th>Use</th><th>Watch out for</th></tr><tr><td><code>Container</code></td><td>Combine decoration, padding, margin, constraints and sizing.</td><td>Often can be replaced by a simpler widget when only one behavior is needed.</td></tr><tr><td><code>Padding</code></td><td>Add space inside a widget's bounds.</td><td>Padding is not the same as margin.</td></tr><tr><td><code>Row</code> / <code>Column</code></td><td>Horizontal / vertical arrangement.</td><td>Long content may overflow; use flexible children or scrolling.</td></tr><tr><td><code>Expanded</code></td><td>Fill remaining available main-axis space in Flex layouts.</td><td>Requires a bounded main-axis constraint.</td></tr><tr><td><code>Flexible</code></td><td>Allow a child to flex without necessarily forcing it to fill all space.</td><td>Understand its fit behavior.</td></tr><tr><td><code>Stack</code></td><td>Place children on top of one another.</td><td>Use <code>Positioned</code> for explicit offsets.</td></tr><tr><td><code>Wrap</code></td><td>Move items onto another run when space is insufficient.</td><td>Useful for chips and tag groups.</td></tr><tr><td><code>ListView.builder</code></td><td>Build visible list items lazily.</td><td>Prefer for long/dynamic lists.</td></tr></table>
+<h3>Responsive layout techniques</h3><ul><li>Use <code>MediaQuery.sizeOf(context)</code> for overall screen dimensions.</li><li>Use <code>LayoutBuilder</code> when a component must respond to the constraints it receives.</li><li>Use flexible layouts rather than fixed pixel widths for most screen content.</li><li>Test small phones, large phones, tablets, landscape and text scaling.</li></ul>
+<h3>Example: responsive two-column layout</h3><pre>LayoutBuilder(
+  builder: (context, constraints) {
+    final wide = constraints.maxWidth &gt; 650;
+    return Flex(
+      direction: wide ? Axis.horizontal : Axis.vertical,
+      children: [
+        Expanded(flex: 1, child: ProfilePanel()),
+        Expanded(flex: 2, child: DetailsPanel()),
+      ],
+    );
+  },
+)</pre>
+<h3>Wireframe: simple dashboard</h3><div class="wire"><div class="wirehead">APP BAR · Dashboard</div><div class="wirebanner">Welcome back, developer!</div><div class="wirecards"><div class="wirecard">Stat card 01</div><div class="wirecard">Stat card 02</div><div class="wirecard">Recent activity</div><div class="wirecard">Quick actions</div></div><div class="wirebtn">Bottom navigation · Home · Search · Profile</div></div></section>
+
+<section class="section" id="lifecycle"><div class="kicker">07 · Widget lifecycle</div><h2>Build method and StatefulWidget lifecycle</h2><p><code>build()</code> describes the UI for the current configuration and state. It can run frequently, so keep it fast and avoid side effects such as network calls directly inside it.</p>
+<div class="diagram"><div class="flow"><div class="node">createState()</div><div class="arrow">→</div><div class="node">initState()</div><div class="arrow">→</div><div class="node">didChangeDependencies()</div><div class="arrow">→</div><div class="node yellow">build()</div></div><div class="flow" style="margin-top:12px"><div class="node">setState()</div><div class="arrow">→</div><div class="node yellow">build again</div><div class="arrow">→</div><div class="node">dispose()</div></div></div>
+<ul><li><code>initState()</code>: one-time initialization for the State object. Do not use inherited dependencies here.</li><li><code>didChangeDependencies()</code>: called after initialization and when inherited dependencies change.</li><li><code>didUpdateWidget()</code>: called when the parent supplies a new widget configuration of the same type/key.</li><li><code>setState()</code>: notify Flutter that this State changed and its UI should rebuild.</li><li><code>dispose()</code>: release controllers, focus nodes, animation controllers and subscriptions.</li></ul>
+<pre>@override
+void initState() {
+  super.initState();
+  controller = TextEditingController();
+}
+
+@override
+void dispose() {
+  controller.dispose();
+  super.dispose();
+}</pre>
+<div class="tip">Do not call <code>setState</code> after the State is disposed. Cancel subscriptions or check that async work is still relevant before updating UI.</div></section>
+
+<section class="section" id="state"><div class="kicker">08 · Data changes</div><h2>State management</h2><p>State is information that can change and affect what the UI displays. Choose the simplest approach that fits the scope of the state.</p>
+<div class="grid2"><div class="mini"><h4>Local widget state</h4><p>Use <code>setState</code> for small, isolated state such as toggling a password field or incrementing a counter.</p></div><div class="mini"><h4>Shared app state</h4><p>Use an inherited approach, Provider, Riverpod, Bloc/Cubit or another deliberate state solution when multiple screens/features need coordinated state.</p></div></div>
+<h3>State flow</h3><div class="diagram"><div class="flow"><div class="node peach">User event<br><small>tap / submit</small></div><div class="arrow">→</div><div class="node">State logic<br><small>validate / update</small></div><div class="arrow">→</div><div class="node yellow">New state</div><div class="arrow">→</div><div class="node pink">UI rebuilds</div></div><p style="text-align:center;color:#786a73;font-size:12px;margin:12px 0 0">The UI renders the current state; user actions trigger state transitions.</p></div>
+<h3>Common options</h3><table><tr><th>Approach</th><th>Best fit</th><th>Concept</th></tr><tr><td><code>setState</code></td><td>Small local UI state</td><td>Rebuild a State subtree after a mutation.</td></tr><tr><td><code>InheritedWidget</code> / <code>InheritedNotifier</code></td><td>Share values down a widget tree</td><td>Dependents rebuild when inherited data notifies.</td></tr><tr><td>Provider</td><td>Dependency injection and simple shared state</td><td>Expose objects to descendants and listen to changes.</td></tr><tr><td>Riverpod</td><td>Composable, testable app state and async data</td><td>Providers expose values independently of BuildContext.</td></tr><tr><td>Bloc / Cubit</td><td>Explicit event/state flows and larger feature logic</td><td>Events or methods produce well-defined states.</td></tr></table>
+<h3>Provider-style mental model</h3><div class="diagram"><div class="flow"><div class="node peach">ChangeNotifier / State source</div><div class="arrow">→</div><div class="node">Provider exposes it</div><div class="arrow">→</div><div class="node pink">Consumer / Selector listens</div><div class="arrow">→</div><div class="node yellow">Only dependent UI updates</div></div></div>
+<p><b>Interview tip:</b> Don't say one state-management library is always best. Explain the size of the state, how many widgets need it, async complexity, testability and team familiarity.</p></section>
+
+<section class="section" id="navigation"><div class="kicker">09 · Screen flow</div><h2>Navigation and routing</h2><p>Navigation moves between pages. Flutter's Navigator manages a stack of routes: pushing adds a route, popping removes the top route and returns to the previous one.</p>
+<div class="diagram"><div class="flow"><div class="node">Home route</div><div class="arrow">push →</div><div class="node pink">Details route</div><div class="arrow">push →</div><div class="node yellow">Edit route</div></div><div class="flow" style="margin-top:9px"><div class="node">Home</div><div class="arrow">← pop</div><div class="node pink">Details</div><div class="arrow">← pop</div><div class="node yellow">Edit</div></div><p style="text-align:center;font-size:12px;color:#786a73">Stack illustration: pop returns to the previous route.</p></div>
+<pre>// Push a page
+Navigator.of(context).push(
+  MaterialPageRoute(
+    builder: (_) =&gt; const DetailsScreen(),
+  ),
+);
+
+// Return to previous page
+Navigator.of(context).pop();
+
+// Send a value back
+Navigator.pop(context, 'saved');</pre>
+<h3>Pass data to a screen</h3><pre>Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (_) =&gt; DetailsScreen(itemId: item.id),
+  ),
+);</pre>
+<p>For larger apps, consider declarative routing such as <code>go_router</code> for URL/deep-link support, nested navigation, redirects and route guards. Choose a routing approach and use it consistently.</p>
+<h3>Wireframe: common app navigation</h3><div class="wire"><div class="wirehead">MY APP · HOME</div><div class="wirebanner">Home overview</div><div class="wirecards"><div class="wirecard">Profile</div><div class="wirecard">Orders</div><div class="wirecard">Notifications</div><div class="wirecard">Settings</div></div><div class="wirebtn">Home　 Search　 Activity　 Profile</div></div></section>
+
+<section class="section" id="forms"><div class="kicker">10 · User input</div><h2>Forms, validation and gestures</h2><p>Use <code>Form</code> with a <code>GlobalKey&lt;FormState&gt;</code> to validate multiple fields together. A <code>TextEditingController</code> reads or changes a text field's value and must be disposed.</p>
+<pre>final formKey = GlobalKey&lt;FormState&gt;();
+
+Form(
+  key: formKey,
+  child: Column(children: [
+    TextFormField(
+      decoration: const InputDecoration(labelText: 'Email'),
+      validator: (value) {
+        if (value == null || !value.contains('@')) {
+          return 'Enter a valid email';
+        }
+        return null;
+      },
+    ),
+    ElevatedButton(
+      onPressed: () {
+        if (formKey.currentState!.validate()) {
+          // Submit valid form data
+        }
+      },
+      child: const Text('Submit'),
+    ),
+  ]),
+)</pre>
+<h3>Input and interaction widgets</h3><p><code>TextField</code>, <code>TextFormField</code>, <code>Checkbox</code>, <code>Switch</code>, <code>Radio</code>, <code>DropdownButton</code>, <code>Slider</code>, <code>GestureDetector</code> and <code>InkWell</code>.</p>
+<div class="callout"><b>Good form UX:</b> show clear labels, useful validation messages, keyboard types, loading state during submission, disabled duplicate submit, and accessible tap targets.</div></section>
+
+<section class="section" id="async"><div class="kicker">11 · Networking</div><h2>Async programming and REST APIs</h2><p>Most app data arrives asynchronously. A typical API flow is: user action → request → loading → success/error → update state → render result.</p>
+<div class="diagram"><div class="flow"><div class="node peach">Screen opens</div><div class="arrow">→</div><div class="node">Set loading</div><div class="arrow">→</div><div class="node">HTTP request</div><div class="arrow">→</div><div class="node yellow">Parse response</div></div><div class="flow" style="margin-top:10px"><div class="node pink">Success → show data</div><div class="node peach">Failure → show error / retry</div></div></div>
+<pre>import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+Future&lt;List&lt;dynamic&gt;&gt; fetchPosts() async {
+  final uri = Uri.https('jsonplaceholder.typicode.com', '/posts');
+  final response = await http.get(uri);
+
+  if (response.statusCode == 200) {
+    return jsonDecode(response.body) as List&lt;dynamic&gt;;
+  }
+  throw Exception('Request failed: ${response.statusCode}');
+}</pre>
+<h3>Important API concepts</h3><ul><li>HTTP methods: GET (read), POST (create/action), PUT/PATCH (update), DELETE (remove).</li><li>Handle status codes, timeouts, network failures and malformed JSON.</li><li>Keep API credentials and secrets out of the client app; mobile binaries can be inspected.</li><li>Use models to parse JSON into typed Dart objects rather than passing dynamic maps everywhere.</li><li>Use repositories/services to isolate networking from widgets.</li><li>For production, consider authentication refresh, pagination, caching, retry policy and request cancellation.</li></ul>
+<h3>UI states to design</h3><div class="grid3"><div class="mini"><h4>Loading</h4><p>Progress indicator or skeleton; avoid blank screen.</p></div><div class="mini"><h4>Success</h4><p>Render data and useful empty state.</p></div><div class="mini"><h4>Error</h4><p>Explain what happened and offer retry where useful.</p></div></div>
+<h3>Wireframe: API-backed list</h3><div class="wire"><div class="wirehead">POSTS</div><div class="wirecard" style="height:36px;margin-bottom:8px">Search posts…</div><div class="wirecards" style="grid-template-columns:1fr"><div class="wirecard">Post title + summary　›</div><div class="wirecard">Post title + summary　›</div><div class="wirecard">Post title + summary　›</div></div><div class="wirebtn">Refresh / Load more</div></div></section>
+
+<section class="section" id="storage"><div class="kicker">12 · Persistence</div><h2>Local storage and databases</h2><p>Choose storage based on the data's size, structure, query needs and sensitivity.</p>
+<table><tr><th>Option</th><th>Use case</th><th>Notes</th></tr><tr><td><code>shared_preferences</code></td><td>Small key-value preferences (theme, onboarding flag)</td><td>Not for critical secrets or large structured datasets.</td></tr><tr><td><code>flutter_secure_storage</code></td><td>Tokens and small secrets</td><td>Uses platform secure storage; still design token lifecycle safely.</td></tr><tr><td>SQLite / <code>sqflite</code></td><td>Relational local data and SQL queries</td><td>Plan schema and migrations.</td></tr><tr><td>Hive / Isar / other local DBs</td><td>Object-oriented local persistence</td><td>Check current package maintenance and platform support.</td></tr><tr><td>Firebase / backend database</td><td>Cloud sync and shared data</td><td>Requires auth, rules, network handling and data modeling.</td></tr></table>
+<h3>Typical data flow</h3><div class="diagram"><div class="flow"><div class="node">UI</div><div class="arrow">↔</div><div class="node peach">Repository</div><div class="arrow">↔</div><div class="node pink">Local DB / Cache</div></div><div class="flow" style="margin-top:10px"><div class="node peach">Repository</div><div class="arrow">↔</div><div class="node yellow">Remote API</div></div></div>
+<p>Offline-first apps often read cached/local data immediately, then synchronize with the server and reconcile updates.</p></section>
+
+<section class="section" id="platform"><div class="kicker">13 · Device integration</div><h2>Plugins and native features</h2><p>Flutter packages extend Dart code. Plugins provide a Dart API that connects to platform-specific implementations when needed.</p>
+<div class="grid2"><div class="mini"><h4>Common device features</h4><p>Camera, photo gallery, location, maps, notifications, file picker, sensors, Bluetooth and share sheets.</p></div><div class="mini"><h4>Permissions matter</h4><p>Declare platform permissions, request them at the appropriate time, explain why, handle denial/permanent denial and test platform behavior.</p></div></div>
+<h3>Platform channel concept</h3><div class="diagram"><div class="flow"><div class="node peach">Dart / Flutter code</div><div class="arrow">↔</div><div class="node yellow">Platform channel</div><div class="arrow">↔</div><div class="node pink">Android / iOS API</div></div><p style="text-align:center;font-size:12px;color:#786a73">Messages cross the Flutter/native boundary; a plugin usually wraps this integration.</p></div>
+<p>Prefer a maintained plugin where possible. Write custom platform-channel code only when an existing package does not meet the requirement.</p></section>
+
+<section class="section" id="themes"><div class="kicker">14 · Visual polish</div><h2>Themes, assets and animations</h2>
+<h3>Centralized theming</h3><p>Use <code>ThemeData</code> to define color scheme, typography, component styles and brightness in one place. This keeps the app consistent and makes light/dark themes easier.</p>
+<pre>MaterialApp(
+  theme: ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.pink,
+    ),
+    useMaterial3: true,
+  ),
+  home: const HomeScreen(),
+)</pre>
+<h3>Assets and fonts</h3><ul><li>Declare images/fonts in <code>pubspec.yaml</code>.</li><li>Use <code>Image.asset</code> for bundled images and <code>Image.network</code> for remote images.</li><li>Provide placeholders/error states for remote media.</li><li>Optimize image dimensions and file size.</li></ul>
+<h3>Animation types</h3><table><tr><th>Type</th><th>Use</th><th>Examples</th></tr><tr><td>Implicit</td><td>Simple value changes handled by Flutter</td><td><code>AnimatedContainer</code>, <code>AnimatedOpacity</code></td></tr><tr><td>Explicit</td><td>Control timing, repeat, reverse and sequence</td><td><code>AnimationController</code>, <code>Tween</code></td></tr><tr><td>Hero</td><td>Shared-element transition between routes</td><td><code>Hero</code></td></tr><tr><td>Physics / custom</td><td>Spring-like or specialized movement</td><td>Simulation and custom animation logic</td></tr></table>
+<p>Always dispose an <code>AnimationController</code> you create in a State object.</p></section>
+
+<section class="section" id="quality"><div class="kicker">15 · Quality</div><h2>Testing, debugging and performance</h2>
+<h3>Testing pyramid</h3><div class="diagram"><div class="tree"><div class="node yellow">Integration tests · whole app / flows</div><div class="stem"></div><div class="node pink">Widget tests · UI behavior in isolation</div><div class="stem"></div><div class="node peach">Unit tests · functions, models, business logic</div></div></div>
+<table><tr><th>Test type</th><th>What it verifies</th><th>Example</th></tr><tr><td>Unit</td><td>One function/class behaves correctly</td><td>Validate a password rule.</td></tr><tr><td>Widget</td><td>Widget renders and responds to interactions</td><td>Tap button and expect counter text.</td></tr><tr><td>Integration</td><td>Multiple parts work together on a device/emulator</td><td>Login then open dashboard.</td></tr></table>
+<h3>Useful commands</h3><pre>flutter analyze
+dart format .
+flutter test
+flutter run --profile
+flutter build apk
+flutter build appbundle</pre>
+<h3>Performance checklist</h3><ul><li>Use lazy builders for long lists.</li><li>Avoid expensive work inside <code>build()</code>.</li><li>Use <code>const</code> constructors when widgets are immutable and inputs are compile-time constants.</li><li>Reduce unnecessary rebuilds; split large widgets into focused components.</li><li>Profile in profile mode on representative devices.</li><li>Optimize images, animations and expensive computation.</li><li>Use isolates for CPU-heavy work when it would block the UI isolate.</li></ul>
+<div class="tip"><b>Debugging common errors:</b> overflow usually means content exceeds constraints; unbounded height often appears when a scrollable is nested in a layout without clear constraints; a disposed-controller error means a controller is being used after cleanup.</div></section>
+
+<section class="section" id="release"><div class="kicker">16 · Shipping</div><h2>Build, signing and release</h2><p>Before shipping, configure app identifiers, version/build numbers, app icons, permissions, signing credentials, privacy disclosures and store metadata.</p>
+<div class="grid2"><div class="mini"><h4>Android</h4><p>Build an APK for direct testing or an Android App Bundle (AAB) for Play Store distribution. Configure release signing securely.</p></div><div class="mini"><h4>iOS</h4><p>Build and archive with the Apple toolchain, configure signing/provisioning and distribute through App Store Connect/TestFlight.</p></div></div>
+<h3>Release checklist</h3><ul class="checklist"><li>Test release build on real devices.</li><li>Remove debug-only code and test credentials.</li><li>Check app permissions and privacy behavior.</li><li>Verify app name, icons, splash screen and version.</li><li>Check offline/error states and analytics/crash reporting.</li><li>Protect signing keys and API secrets.</li><li>Review store requirements for each platform.</li></ul></section>
+
+<section class="section" id="patterns"><div class="kicker">17 · Practical patterns</div><h2>Common app flows to understand</h2>
+<h3>Login flow</h3><div class="diagram"><div class="flow"><div class="node">Login screen</div><div class="arrow">→</div><div class="node">Validate fields</div><div class="arrow">→</div><div class="node">Call auth API</div></div><div class="flow" style="margin-top:10px"><div class="node pink">Success: save session safely</div><div class="node peach">Failure: show useful error</div></div><div class="flow" style="margin-top:10px"><div class="arrow">↓</div><div class="node yellow">Navigate to dashboard</div></div></div>
+<h3>CRUD flow</h3><div class="diagram"><div class="flow"><div class="node">List records</div><div class="arrow">→</div><div class="node">Create / edit form</div><div class="arrow">→</div><div class="node">Validate</div><div class="arrow">→</div><div class="node">Save via repository</div></div><div class="flow" style="margin-top:10px"><div class="node yellow">Refresh state and show updated list</div></div></div>
+<h3>Pagination / infinite scroll</h3><ol><li>Load first page and show loading state.</li><li>Track current page/cursor and whether more data exists.</li><li>When the list nears its end, request the next page.</li><li>Prevent duplicate concurrent requests.</li><li>Append results, handle errors and stop when no more data exists.</li></ol>
+<h3>Search and filtering</h3><ol><li>Store query/filter state.</li><li>Debounce network search if appropriate.</li><li>Cancel or ignore stale responses.</li><li>Show loading, empty, error and result states.</li></ol>
+<h3>Example feature folder structure</h3><pre>lib/
+  main.dart
+  app/
+    app.dart
+    router.dart
+    theme.dart
+  core/
+    network/
+    errors/
+    widgets/
+  features/
+    login/
+      data/
+      domain/
+      presentation/
+    products/
+      data/
+      domain/
+      presentation/</pre>
+<p>This is one possible organization, not a mandatory Flutter convention. Start simpler and introduce layers when they help the project.</p></section>
+
+<section class="section" id="roadmap"><div class="kicker">18 · Suggested learning sequence</div><h2>Flutter learning roadmap</h2><p class="lead">Follow this order so each topic builds on the previous one. Check off topics as you study.</p>
+<div class="grid2"><div class="mini"><h4>Phase 1 · Foundations</h4><label><input type="checkbox"> Install Flutter and run starter app</label><br><label><input type="checkbox"> Learn Dart syntax and null safety</label><br><label><input type="checkbox"> Understand project structure</label><br><label><input type="checkbox"> Build stateless/stateful widgets</label></div><div class="mini"><h4>Phase 2 · UI building</h4><label><input type="checkbox"> Practice Row, Column, Stack, ListView</label><br><label><input type="checkbox"> Learn constraints and responsive layouts</label><br><label><input type="checkbox"> Build forms and validation</label><br><label><input type="checkbox"> Add navigation and pass data</label></div><div class="mini"><h4>Phase 3 · Real app data</h4><label><input type="checkbox"> Fetch data from REST API</label><br><label><input type="checkbox"> Model JSON into Dart classes</label><br><label><input type="checkbox"> Add loading/error/empty states</label><br><label><input type="checkbox"> Store preferences and local data</label></div><div class="mini"><h4>Phase 4 · Production skills</h4><label><input type="checkbox"> Choose a state management approach</label><br><label><input type="checkbox"> Add device permissions/plugins</label><br><label><input type="checkbox"> Write unit/widget tests</label><br><label><input type="checkbox"> Profile and build release app</label></div></div>
+<h3>Portfolio projects in increasing difficulty</h3><table><tr><th>Project</th><th>Concepts practiced</th></tr><tr><td>Counter + theme toggle</td><td>Widgets, state, themes</td></tr><tr><td>Todo / notes app</td><td>Forms, CRUD, local persistence</td></tr><tr><td>Weather / posts app</td><td>REST API, JSON, async states, refresh</td></tr><tr><td>Expense tracker</td><td>Navigation, charts, filters, local DB</td></tr><tr><td>Authentication + profile app</td><td>Forms, auth, secure storage, routing</td></tr></table></section>
+
+<section class="section" id="practice"><div class="kicker">19 · Interview preparation</div><h2>Common Flutter interview questions</h2>
+<h3>Conceptual questions</h3>
+<ol><li><b>What is Flutter?</b> An open-source UI toolkit that uses Dart and a widget-based framework to build apps for multiple platforms.</li><li><b>What is a widget?</b> An immutable description of part of the UI or configuration; Flutter uses widget trees to compose interfaces.</li><li><b>Stateless vs Stateful?</b> Stateless has no mutable State object of its own; Stateful owns a State object that can change and trigger rebuilds.</li><li><b>What is hot reload?</b> It injects updated source code into a running app and rebuilds the widget tree while usually preserving app state. It is not a replacement for a full restart for every change.</li><li><b>What does setState do?</b> Marks the State as needing a rebuild after its data changes.</li><li><b>What is BuildContext?</b> A handle to a widget's location in the widget tree, used to look up inherited data and navigate/show UI.</li><li><b>What is pubspec.yaml?</b> Project configuration for dependencies, assets, fonts and metadata.</li><li><b>Future vs Stream?</b> Future completes once; Stream can emit multiple asynchronous events.</li><li><b>What is Navigator?</b> A route-stack mechanism for moving between screens.</li><li><b>Why use const?</b> It allows compile-time constant objects and can reduce redundant widget recreation when inputs are constant.</li><li><b>What is a plugin?</b> A package that can expose platform-specific functionality through a Dart API.</li><li><b>How do you improve performance?</b> Profile, use lazy lists, keep build cheap, minimize unnecessary work, optimize assets and move CPU-heavy work off the UI isolate when needed.</li></ol>
+<h3>Practical coding tasks</h3><ul><li>Build a counter with increment, decrement and reset.</li><li>Create a login form with validation and loading state.</li><li>Fetch a list from an API and display loading/error/empty/success states.</li><li>Implement search and filter on a list.</li><li>Navigate to a detail page and pass an object or ID.</li><li>Build a paginated list without duplicate requests.</li><li>Persist a theme preference across app restarts.</li></ul>
+<div class="quiz"><b>Quick check: Which widget type is the best fit for a counter that updates when a button is tapped?</b><br><button onclick="document.getElementById('quizAnswer').textContent='Correct: StatefulWidget, because the counter owns changing state.'">StatefulWidget</button><button onclick="document.getElementById('quizAnswer').textContent='Not quite. StatelessWidget does not own mutable State. Try again.'">StatelessWidget</button><div class="answer" id="quizAnswer"></div></div></section>
+
+<section class="section" id="quick-reference"><div class="kicker">20 · Revision sheet</div><h2>Quick reference</h2>
+<table><tr><th>Need</th><th>Remember</th></tr><tr><td>Start app</td><td><code>main() → runApp()</code></td></tr><tr><td>App shell</td><td><code>MaterialApp</code> + <code>Scaffold</code></td></tr><tr><td>Vertical / horizontal</td><td><code>Column</code> / <code>Row</code></td></tr><tr><td>Fill remaining Flex space</td><td><code>Expanded</code></td></tr><tr><td>Long list</td><td><code>ListView.builder</code></td></tr><tr><td>Local mutable state</td><td><code>StatefulWidget</code> + <code>setState</code></td></tr><tr><td>Read text input</td><td><code>TextEditingController</code> or form field value</td></tr><tr><td>Validate form</td><td><code>Form</code> + <code>GlobalKey&lt;FormState&gt;</code></td></tr><tr><td>Navigate forward/back</td><td><code>Navigator.push</code> / <code>Navigator.pop</code></td></tr><tr><td>Async one result / many</td><td><code>Future</code> / <code>Stream</code></td></tr><tr><td>Clean up resources</td><td><code>dispose()</code></td></tr><tr><td>Get packages</td><td><code>flutter pub get</code></td></tr><tr><td>Check environment</td><td><code>flutter doctor</code></td></tr><tr><td>Run tests</td><td><code>flutter test</code></td></tr></table>
+<div class="callout"><b>Best way to learn:</b> Don't only read the notes. Build each small example yourself, change one thing at a time, inspect the widget tree, and explain why the UI rebuilds.</div></section>
+
+<section class="section" id="sources"><div class="kicker">Further reading</div><h2>References & next steps</h2><ul><li><a href="https://www.geeksforgeeks.org/flutter/flutter-tutorial/" target="_blank" rel="noopener">GeeksforGeeks — Flutter Tutorial</a>: broad topic index for basics, widgets, UI components, forms, navigation, device access and advanced concepts.</li><li><a href="https://roadmap.sh/flutter" target="_blank" rel="noopener">roadmap.sh — Flutter Developer Roadmap</a>: visual, step-by-step map of the Flutter developer learning path.</li><li><a href="https://docs.flutter.dev/" target="_blank" rel="noopener">Official Flutter documentation</a>: authoritative installation, concepts, cookbook, testing and deployment guidance.</li><li><a href="https://dart.dev/guides" target="_blank" rel="noopener">Dart language guides</a>: language fundamentals and deeper Dart features.</li></ul><p class="lead">Use this handbook as a structured revision guide. Package APIs, recommended tools and platform requirements evolve, so verify current implementation details in official documentation.</p></section>
+</main></div>
+<footer>Developer Interview Prep · Flutter Handbook · Built for learning, practice and interview revision</footer>
+</body></html>
